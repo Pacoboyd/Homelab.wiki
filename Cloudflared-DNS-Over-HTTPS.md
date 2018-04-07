@@ -9,8 +9,7 @@ cloudflared -v
 
 Create a cloudflared user to run the daemon.
 
-```sudo useradd -s /usr/sbin/nologin -r -M cloudflared
-```
+`sudo useradd -s /usr/sbin/nologin -r -M cloudflared`
 
 Create a configuration file at `/etc/default/cloudflared` with the following options.
 ```# Commandline args for cloudflared
