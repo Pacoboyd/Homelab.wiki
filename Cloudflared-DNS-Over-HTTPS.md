@@ -1,6 +1,5 @@
 ARM architecture (Raspberry Pi)
 Here we are downloading the precompiled binary and copying it to the /usr/local/bin/ directory to allow execution by the cloudflared user. Proceed to run the binary with the -v flag to check it is all working.
-
 ```wget https://bin.equinox.io/c/VdrWdbjqyF/cloudflared-stable-linux-arm.tgz
 tar -xvzf cloudflared-stable-linux-arm.tgz
 cp ./cloudflared /usr/local/bin
@@ -14,7 +13,6 @@ Create a cloudflared user to run the daemon.
 ```
 
 Create a configuration file at `/etc/default/cloudflared` with the following options.
-
 ```# Commandline args for cloudflared
 CLOUDFLARED_OPTS=--port 5053 --upstream https://1.1.1.1/dns-query --upstream https://1.0.0.1/dns-query
 ```
