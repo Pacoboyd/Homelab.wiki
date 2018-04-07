@@ -17,3 +17,8 @@ Create a configuration file at `/etc/default/cloudflared` with the following opt
 ```# Commandline args for cloudflared
 CLOUDFLARED_OPTS=--port 5053 --upstream https://1.1.1.1/dns-query --upstream https://1.0.0.1/dns-query
 ```
+
+Update the permissions for the configuration file to allow access for the cloudflared user
+```
+sudo chown cloudflared:cloudflared /etc/default/cloudflared
+```
