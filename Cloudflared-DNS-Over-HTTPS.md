@@ -22,3 +22,23 @@ Update the permissions for the configuration file to allow access for the cloudf
 ```
 sudo chown cloudflared:cloudflared /etc/default/cloudflared
 ```
+
+Create a systemd script at `/lib/systemd/system/cloudflared.service` to create the cloudflared service with the following content
+
+```
+[Unit]
+Description=cloudflared DNS over HTTPS proxy
+After=syslog.target network-online.target
+
+[Service]
+Type=simple
+User=cloudflared
+EnvironmentFile=/etc/default/cloudflared
+ExecStart=/usr/local/bin/cloudflared proxy-dns $CLOUDFLARED_OPTS
+Restart=on-failure
+RestartSec=10
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
+```
