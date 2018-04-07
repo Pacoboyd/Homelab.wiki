@@ -7,3 +7,14 @@ cp ./cloudflared /usr/local/bin
 chmod +x /usr/local/bin/cloudflared
 cloudflared -v
 ```
+
+Create a cloudflared user to run the daemon.
+
+```sudo useradd -s /usr/sbin/nologin -r -M cloudflared
+```
+
+Create a configuration file at `/etc/default/cloudflared` with the following options.
+
+```# Commandline args for cloudflared
+CLOUDFLARED_OPTS=--port 5053 --upstream https://1.1.1.1/dns-query --upstream https://1.0.0.1/dns-query
+```
