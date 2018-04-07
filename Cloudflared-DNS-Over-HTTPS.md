@@ -49,3 +49,8 @@ sudo systemctl enable cloudflared
 sudo systemctl start cloudflared
 sudo systemctl status cloudflared
 ```
+
+Test using DIG and look for a valid response
+```
+dig @127.0.0.1 -p 5053 google.com
+```
