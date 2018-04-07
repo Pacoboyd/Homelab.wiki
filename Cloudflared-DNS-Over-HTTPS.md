@@ -5,4 +5,5 @@ Here we are downloading the precompiled binary and copying it to the /usr/local/
 tar -xvzf cloudflared-stable-linux-arm.tgz
 cp ./cloudflared /usr/local/bin
 chmod +x /usr/local/bin/cloudflared
-cloudflared -v```
+cloudflared -v
+```
