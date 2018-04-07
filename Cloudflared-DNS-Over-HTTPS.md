@@ -42,3 +42,10 @@ KillMode=process
 [Install]
 WantedBy=multi-user.target
 ```
+
+Enable the systemd service to run on startup, then start the service and check its status.
+```
+sudo systemctl enable cloudflared
+sudo systemctl start cloudflared
+sudo systemctl status cloudflared
+```
